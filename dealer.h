@@ -3,10 +3,12 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-inline float prob(int cB, int cL) {
-    return (float)cB / (cB + cL);
+// Chance that the next shell is a blank
+inline float prob(int blanks, int lives) {
+    return (float)blanks / (blanks + lives);
 }
 
-inline bool yourself(int cB, int cL, vector<int> bullets) {
-    return prob(cB, cL) >= 0.5f;
+// The dealer shoots himself if a blank is at least as likely as a live round
+inline bool yourself(int blanks, int lives) {
+    return prob(blanks, lives) >= 0.5f;
 }
